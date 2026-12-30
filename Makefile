@@ -17,6 +17,8 @@ all: $(SOURCES) $(INFO_PLIST)
 	swiftc -O -target arm64-apple-macos13.0 -framework Cocoa -framework Carbon "$(SOURCES)" -o "$(EXECUTABLE)"
 	cp "$(INFO_PLIST)" "$(APP_BUNDLE)/Contents/Info.plist"
 	cp "Resources/AppIcon.icns" "$(APP_BUNDLE)/Contents/Resources/"
+	codesign --force --sign - --timestamp=none "$(APP_BUNDLE)"
+	codesign --verify --deep --strict --verbose=2 "$(APP_BUNDLE)"
 
 zip:
 	mkdir -p "$(DIST_DIR)"
